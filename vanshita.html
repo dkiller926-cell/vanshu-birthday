@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Happy Birthday Vanshu Bhai 🎂</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,300;0,700;1,300&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#08080f;--surface:rgba(255,255,255,0.04);--border:rgba(255,255,255,0.08);--pink:#ff6b9d;--gold:#ffd60a;--white:#f5f5f7;--muted:rgba(245,245,247,0.45);}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--white);font-family:"Inter",system-ui,sans-serif;min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+#bg-canvas{position:fixed;inset:0;z-index:0;pointer-events:none}
+.orb{position:fixed;border-radius:50%;filter:blur(100px);pointer-events:none;z-index:0}
+.orb-1{width:600px;height:600px;background:rgba(255,107,157,0.07);top:-150px;right:-150px}
+.orb-2{width:500px;height:500px;background:rgba(255,214,10,0.04);bottom:5%;left:-150px}
+.confetti-wrap{position:fixed;inset:0;pointer-events:none;z-index:99;overflow:hidden}
+.cp{position:absolute;top:-12px;border-radius:2px;animation:fall var(--dur) var(--del) ease-in forwards}
+@keyframes fall{0%{transform:translateY(0) rotate(0deg);opacity:1}100%{transform:translateY(105vh) rotate(800deg);opacity:0}}
+.hero{position:relative;z-index:2;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem;gap:1.8rem;}
+.eyebrow{font-size:11px;font-weight:500;letter-spacing:0.28em;text-transform:uppercase;color:var(--muted);animation:fadeUp 1s ease both;animation-delay:0.2s;}
+.hero-wish{font-family:"Playfair Display",serif;font-size:clamp(3.5rem,11vw,8rem);font-weight:300;line-height:0.92;letter-spacing:-0.02em;background:linear-gradient(135deg,#fff 20%,var(--pink) 55%,var(--gold) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:fadeUp 1s ease both;animation-delay:0.35s;}
+.hero-wish em{font-style:italic;display:block}
+.hero-name{font-family:"Playfair Display",serif;font-size:clamp(2.2rem,7vw,5rem);font-weight:300;letter-spacing:-0.01em;background:linear-gradient(135deg,var(--pink),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:fadeUp 1s ease both;animation-delay:0.5s;}
+.hero-sub{font-size:clamp(0.85rem,2vw,1.05rem);font-weight:300;color:var(--muted);letter-spacing:0.06em;animation:fadeUp 1s ease both;animation-delay:0.65s;}
+.badge{display:inline-flex;align-items:center;gap:9px;background:rgba(255,107,157,0.1);border:1px solid rgba(255,107,157,0.22);border-radius:50px;padding:9px 22px;font-size:13px;font-weight:500;color:var(--pink);letter-spacing:0.02em;backdrop-filter:blur(12px);animation:fadeUp 1s ease both;animation-delay:0.8s;}
+.bdot{width:6px;height:6px;border-radius:50%;background:var(--pink);box-shadow:0 0 10px var(--pink);animation:pulse 2s ease infinite}
+.scroll-hint{position:absolute;bottom:2.5rem;display:flex;flex-direction:column;align-items:center;gap:8px;opacity:0.3;animation:bob 2.5s ease infinite;}
+.scroll-hint span{font-size:10px;letter-spacing:0.2em;text-transform:uppercase}
+.scroll-line{width:1px;height:36px;background:linear-gradient(to bottom,var(--white),transparent)}
+.ticker-wrap{position:relative;z-index:2;overflow:hidden;padding:1.6rem 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+.ticker-track{display:flex;width:max-content;gap:3rem;animation:ticker 22s linear infinite}
+.t-item{font-family:"Playfair Display",serif;font-size:1.05rem;font-style:italic;font-weight:300;color:var(--muted);white-space:nowrap;}
+.t-item .sep{color:var(--pink);margin:0 0.5rem}
+.section{position:relative;z-index:2;padding:6rem 2rem;max-width:860px;margin:0 auto}
+.sec-label{font-size:10.5px;letter-spacing:0.28em;text-transform:uppercase;color:var(--muted);margin-bottom:3rem;display:flex;align-items:center;gap:12px;}
+.sec-label::before{content:"";width:24px;height:1px;background:var(--pink);flex-shrink:0}
+.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1px;background:var(--border);border-radius:22px;overflow:hidden;}
+.card{background:var(--surface);padding:2.4rem 2rem;backdrop-filter:blur(24px);transition:background 0.3s ease;cursor:default;}
+.card:hover{background:rgba(255,255,255,0.07)}
+.c-icon{font-size:2rem;margin-bottom:1.2rem;display:block}
+.c-title{font-size:1.05rem;font-weight:500;margin-bottom:0.5rem;letter-spacing:-0.01em}
+.c-body{font-size:0.875rem;color:var(--muted);line-height:1.75}
+.msg-block{position:relative;overflow:hidden;background:var(--surface);border:1px solid var(--border);border-radius:26px;padding:3rem 3rem 2.5rem;backdrop-filter:blur(24px);}
+.msg-block::before{content:"";position:absolute;top:-1px;left:8%;right:8%;height:1px;background:linear-gradient(to right,transparent,var(--pink),var(--gold),var(--pink),transparent);}
+.msg-text{font-family:"Playfair Display",serif;font-size:clamp(1rem,2.2vw,1.35rem);font-weight:300;font-style:italic;line-height:1.85;color:rgba(245,245,247,0.82);margin-bottom:2.2rem;}
+.msg-sig{display:flex;align-items:center;gap:14px}
+.msg-avatar{width:38px;height:38px;border-radius:50%;flex-shrink:0;background:linear-gradient(135deg,var(--pink),var(--gold));display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;color:#08080f;}
+.msg-meta{font-size:0.82rem;color:var(--muted);letter-spacing:0.04em}
+.msg-meta strong{color:var(--pink);font-weight:500}
+.pills{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:2rem}
+.pill{background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:50px;padding:10px 20px;font-size:0.82rem;color:var(--muted);display:flex;align-items:center;gap:8px;}
+.pill strong{color:var(--white);font-weight:500}
+footer{position:relative;z-index:2;text-align:center;padding:5rem 2rem 3rem;border-top:1px solid var(--border);}
+.footer-big{font-family:"Playfair Display",serif;font-size:clamp(3.5rem,12vw,8rem);font-weight:300;letter-spacing:-0.02em;line-height:1;background:linear-gradient(135deg,var(--pink),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:1.5rem;}
+.footer-sub{font-size:0.8rem;color:var(--muted);letter-spacing:0.12em;text-transform:uppercase}
+.footer-credit{margin-top:2.5rem;font-size:0.75rem;color:rgba(245,245,247,0.18);letter-spacing:0.05em}
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.4;transform:scale(0.75)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(9px)}}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+</style>
+</head>
+<body>
+
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<canvas id="bg-canvas"></canvas>
+<div class="confetti-wrap" id="cw"></div>
+
+<div class="hero">
+  <p class="eyebrow">A message from Dhruv &nbsp;·&nbsp; With all the love in the universe</p>
+  <h1 class="hero-wish">Happy<br><em>Birthday</em></h1>
+  <p class="hero-name">Vanshu Bhai ✦</p>
+  <p class="hero-sub">Biceps Ustaad &nbsp;·&nbsp; The One &amp; Only Vanshita &nbsp;·&nbsp; Mere Bache</p>
+  <div class="badge"><span class="bdot"></span>Born to be legendary. Today, it's official.</div>
+  <div class="scroll-hint"><span>Scroll</span><div class="scroll-line"></div></div>
+</div>
+
+<div class="ticker-wrap">
+  <div class="ticker-track">
+    <span class="t-item">Biceps Ustaad<span class="sep">✦</span></span>
+    <span class="t-item">Vanshu Bhai<span class="sep">✦</span></span>
+    <span class="t-item">Happy Birthday Vanshita<span class="sep">✦</span></span>
+    <span class="t-item">Mere Bache<span class="sep">✦</span></span>
+    <span class="t-item">Loved by Dhruv<span class="sep">✦</span></span>
+    <span class="t-item">The Strongest Sister<span class="sep">✦</span></span>
+    <span class="t-item">Biceps Ustaad<span class="sep">✦</span></span>
+    <span class="t-item">Vanshu Bhai<span class="sep">✦</span></span>
+    <span class="t-item">Happy Birthday Vanshita<span class="sep">✦</span></span>
+    <span class="t-item">Mere Bache<span class="sep">✦</span></span>
+    <span class="t-item">Loved by Dhruv<span class="sep">✦</span></span>
+    <span class="t-item">The Strongest Sister<span class="sep">✦</span></span>
+  </div>
+</div>
+
+<div class="section">
+  <p class="sec-label">Why she's iconic</p>
+  <div class="card-grid">
+    <div class="card"><span class="c-icon">💪</span><p class="c-title">Biceps Ustaad</p><p class="c-body">Those legendary biceps didn't come easy. They're a symbol of her strength, her grind, and her spirit — and Dhruv has admired them since the beginning of time.</p></div>
+    <div class="card"><span class="c-icon">👑</span><p class="c-title">Vanshu Bhai Energy</p><p class="c-body">Part bache, part bhai, 100% legend. She carries the "bhai" title with a grace that nobody else can pull off. Completely one of a kind.</p></div>
+    <div class="card"><span class="c-icon">🫶</span><p class="c-title">So Deeply Loved</p><p class="c-body">Dhruv loves her so so much — his exact words. That kind of love is rare, and she deserves every ounce of it and then some more.</p></div>
+    <div class="card"><span class="c-icon">✨</span><p class="c-title">Born Different</p><p class="c-body">There is genuinely nobody like Vanshita. Her presence, her warmth, her entire vibe — all entirely her own. The world got luckier the day she was born.</p></div>
+  </div>
+</div>
+
+<div class="section" style="padding-top:0">
+  <p class="sec-label">From Dhruv, with love</p>
+  <div class="msg-block">
+    <p class="msg-text">"Vanshu Bhai, mere bache — words can't express how much I love you. You are the greatest blessing I could have ever asked for. Aapke dole utne bade nahi hain jitna mera pyaar aapke liye hai. I'm so happy to see you turn 20 — no one loves you more than me. Happy Birthday. 🎂💪"</p>
+    <div class="msg-sig">
+      <div class="msg-avatar">D</div>
+      <p class="msg-meta">Written by <strong>Dhruv</strong> &nbsp;·&nbsp; Your biggest fan &amp; proudest chhota bhai</p>
+    </div>
+  </div>
+</div>
+
+<div class="section" style="padding-top:0">
+  <p class="sec-label">Gabru's heart</p>
+  <div style="text-align:center;margin-bottom:5rem">
+    <p style="font-size:0.85rem;color:var(--muted);margin-bottom:2rem;letter-spacing:0.05em">Click the heart, bache 👇</p>
+    <div id="heart-wrap" style="position:relative;display:inline-block;cursor:pointer;width:240px;height:216px" onclick="breakHeart()">
+
+      <svg id="heart-whole" viewBox="0 0 200 180" width="240" style="position:absolute;top:0;left:0;filter:drop-shadow(0 0 30px rgba(255,107,157,0.7));transition:transform 0.2s ease" onmouseenter="this.style.transform='scale(1.07)'" onmouseleave="this.style.transform='scale(1)'">
+        <defs>
+          <linearGradient id="hg" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#ff6b9d"/>
+            <stop offset="100%" style="stop-color:#ff3d7f"/>
+          </linearGradient>
+        </defs>
+        <path d="M100 160 C100 160 20 110 20 60 C20 35 40 20 60 20 C75 20 90 28 100 40 C110 28 125 20 140 20 C160 20 180 35 180 60 C180 110 100 160 100 160Z" fill="url(#hg)"/>
+        <path d="M100 40 L93 70 L103 100 L95 130 L100 160" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="1.5"/>
+        <text x="100" y="95" text-anchor="middle" fill="white" font-family="'Playfair Display',serif" font-size="11" font-style="italic" opacity="0.9">Gabru's Heart</text>
+      </svg>
+
+      <svg id="left-piece" viewBox="0 0 200 180" width="240" style="position:absolute;top:0;left:0;pointer-events:none;opacity:0">
+        <defs>
+          <clipPath id="lp-full"><path d="M100 160 C100 160 20 110 20 60 C20 35 40 20 60 20 C75 20 90 28 100 40 C110 28 125 20 140 20 C160 20 180 35 180 60 C180 110 100 160 100 160Z"/></clipPath>
+          <clipPath id="lp-half"><rect x="0" y="0" width="100" height="180"/></clipPath>
+        </defs>
+        <image id="photo-left" href="Vanshita.jpeg" x="18" y="18" width="164" height="148" clip-path="url(#lp-full)" preserveAspectRatio="xMidYMid slice"/>
+        <path d="M100 160 C100 160 20 110 20 60 C20 35 40 20 60 20 C75 20 90 28 100 40 C110 28 125 20 140 20 C160 20 180 35 180 60 C180 110 100 160 100 160Z" fill="rgba(255,107,157,0.2)" clip-path="url(#lp-half)"/>
+        <path d="M100 40 L93 70 L103 100 L95 130 L100 160" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="1.5" clip-path="url(#lp-half)"/>
+      </svg>
+
+      <svg id="right-piece" viewBox="0 0 200 180" width="240" style="position:absolute;top:0;left:0;pointer-events:none;opacity:0">
+        <defs>
+          <clipPath id="rp-full"><path d="M100 160 C100 160 20 110 20 60 C20 35 40 20 60 20 C75 20 90 28 100 40 C110 28 125 20 140 20 C160 20 180 35 180 60 C180 110 100 160 100 160Z"/></clipPath>
+          <clipPath id="rp-half"><rect x="100" y="0" width="100" height="180"/></clipPath>
+        </defs>
+        <image id="photo-right" href="Vanshita.jpeg" x="18" y="18" width="164" height="148" clip-path="url(#rp-full)" preserveAspectRatio="xMidYMid slice"/>
+        <path d="M100 160 C100 160 20 110 20 60 C20 35 40 20 60 20 C75 20 90 28 100 40 C110 28 125 20 140 20 C160 20 180 35 180 60 C180 110 100 160 100 160Z" fill="rgba(255,107,157,0.2)" clip-path="url(#rp-half)"/>
+        <path d="M100 40 L93 70 L103 100 L95 130 L100 160" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="1.5" clip-path="url(#rp-half)"/>
+      </svg>
+    </div>
+    <p id="heart-caption" style="margin-top:1.5rem;font-family:'Playfair Display',serif;font-style:italic;font-size:1rem;color:var(--muted);opacity:0;transition:opacity 0.6s ease 0.7s">
+      Yahi hai Gabru ka dil, bache. Sirf tera. 💗
+    </p>
+  </div>
+
+  <p class="sec-label">Things that spiked. And then there's this.</p>
+  <div style="background:var(--surface);border:1px solid var(--border);border-radius:22px;padding:2.5rem 2rem;backdrop-filter:blur(20px)">
+    <p style="font-family:'Playfair Display',serif;font-style:italic;font-size:1.05rem;color:rgba(245,245,247,0.7);margin-bottom:2.5rem;line-height:1.6">
+      Gold prices spiked. Sensex spiked. Inflation spiked.<br>But nothing — <em>nothing</em> — spiked like Gabru's love for Vanshita.
+    </p>
+    <div style="display:flex;align-items:flex-end;gap:1.5rem;height:220px;padding:0 0.5rem">
+      <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:8px">
+        <span style="font-size:11px;color:var(--muted);font-weight:500">+38%</span>
+        <div style="width:100%;background:rgba(255,214,10,0.18);border:1px solid rgba(255,214,10,0.4);border-radius:8px 8px 0 0;height:80px;position:relative;overflow:hidden"><div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(255,214,10,0.55),transparent)"></div></div>
+        <span style="font-size:11px;color:var(--muted);text-align:center;line-height:1.4">Gold<br>Prices</span>
+      </div>
+      <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:8px">
+        <span style="font-size:11px;color:var(--muted);font-weight:500">+22%</span>
+        <div style="width:100%;background:rgba(56,189,248,0.15);border:1px solid rgba(56,189,248,0.35);border-radius:8px 8px 0 0;height:52px;position:relative;overflow:hidden"><div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(56,189,248,0.5),transparent)"></div></div>
+        <span style="font-size:11px;color:var(--muted);text-align:center;line-height:1.4">Sensex<br>Rally</span>
+      </div>
+      <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:8px">
+        <span style="font-size:11px;color:var(--muted);font-weight:500">+14%</span>
+        <div style="width:100%;background:rgba(251,146,60,0.15);border:1px solid rgba(251,146,60,0.35);border-radius:8px 8px 0 0;height:36px;position:relative;overflow:hidden"><div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(251,146,60,0.5),transparent)"></div></div>
+        <span style="font-size:11px;color:var(--muted);text-align:center;line-height:1.4">Inflation<br>Rate</span>
+      </div>
+      <div style="flex:1.5;display:flex;flex-direction:column;align-items:center;gap:8px">
+        <span style="font-size:13px;color:var(--pink);font-weight:600">∞</span>
+        <div style="width:100%;background:rgba(255,107,157,0.12);border:1px solid rgba(255,107,157,0.5);border-radius:8px 8px 0 0;height:200px;position:relative;overflow:hidden">
+          <div style="position:absolute;inset:0;background:linear-gradient(to top,var(--pink),rgba(255,107,157,0.15))"></div>
+          <p style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:'Playfair Display',serif;font-style:italic;font-size:10px;color:white;text-align:center;line-height:1.6;width:88%;opacity:0.95">Gabru's love for Vanshita</p>
+        </div>
+        <span style="font-size:11px;color:var(--pink);text-align:center;line-height:1.4;font-weight:500">Gabru's Love<br>for Vanshita</span>
+      </div>
+    </div>
+    <p style="margin-top:1.8rem;font-size:0.75rem;color:rgba(245,245,247,0.18);text-align:right;letter-spacing:0.05em">* Data 100% accurate. Source: Gabru's heart (2024–∞)</p>
+  </div>
+</div>
+
+<div class="section" style="padding-top:0;text-align:center">
+  <p class="sec-label">The numbers don't lie</p>
+  <div class="pills">
+    <div class="pill">💪 Biceps rating: <strong>11 / 10</strong></div>
+    <div class="pill">❤️ Love from Dhruv: <strong>Infinite</strong></div>
+    <div class="pill">✨ Iconic moments: <strong>Countless</strong></div>
+    <div class="pill">👑 Ustaad status: <strong>Permanent</strong></div>
+    <div class="pill">🎂 Candles deserved: <strong>All of them</strong></div>
+    <div class="pill">🌟 Sisters like her: <strong>Zero (one of a kind)</strong></div>
+  </div>
+</div>
+
+<footer>
+  <p class="footer-big">Vanshita</p>
+  <p class="footer-sub">Forever our Biceps Ustaad &nbsp;·&nbsp; Loved unconditionally by Dhruv</p>
+  <p class="footer-credit">Made with 💗 by Dhruv · Just for you, Vanshu Bhai · Happy Birthday 🎉</p>
+</footer>
+
+<script>
+const canvas = document.getElementById("bg-canvas");
+const ctx = canvas.getContext("2d");
+let W, H, stars = [];
+function resize() { W = canvas.width = innerWidth; H = canvas.height = innerHeight; }
+resize(); addEventListener("resize", resize);
+for (let i = 0; i < 140; i++) stars.push({ x: Math.random(), y: Math.random(), r: Math.random()*1.3+0.2, a: Math.random(), da: (Math.random()*0.004+0.001)*(Math.random()<0.5?1:-1) });
+function drawStars() {
+  ctx.clearRect(0,0,W,H);
+  stars.forEach(s => {
+    s.a += s.da; if(s.a>1||s.a<0) s.da*=-1;
+    ctx.beginPath(); ctx.arc(s.x*W, s.y*H, s.r, 0, Math.PI*2);
+    ctx.fillStyle = `rgba(255,255,255,${Math.max(0,Math.min(1,s.a))})`;
+    ctx.fill();
+  });
+  requestAnimationFrame(drawStars);
+}
+drawStars();
+
+const colors = ["#ff6b9d","#ffd60a","#ff3d7f","#c084fc","#38bdf8","#4ade80","#fb923c"];
+const cw = document.getElementById("cw");
+function spawnConfetti() {
+  for (let i = 0; i < 90; i++) {
+    const el = document.createElement("div");
+    el.className = "cp";
+    el.style.cssText = `left:${Math.random()*100}vw;background:${colors[Math.floor(Math.random()*colors.length)]};--dur:${2.5+Math.random()*2.5}s;--del:${Math.random()*3}s;border-radius:${Math.random()<0.5?"50%":"2px"};width:${6+Math.random()*6}px;height:${6+Math.random()*6}px;`;
+    cw.appendChild(el);
+    el.addEventListener("animationend", () => el.remove());
+  }
+}
+spawnConfetti(); setTimeout(spawnConfetti, 3500); setTimeout(spawnConfetti, 7000);
+
+let heartBroken = false;
+function breakHeart() {
+  if (heartBroken) return;
+  heartBroken = true;
+  document.getElementById("heart-whole").style.opacity = "0";
+  const lp = document.getElementById("left-piece");
+  const rp = document.getElementById("right-piece");
+  lp.style.opacity = "1";
+  rp.style.opacity = "1";
+  lp.animate([
+    {transform:"translate(0,0) rotate(0deg)"},
+    {transform:"translate(-60px,-15px) rotate(-22deg)"}
+  ],{duration:700,fill:"forwards",easing:"cubic-bezier(0.22,1,0.36,1)"});
+  rp.animate([
+    {transform:"translate(0,0) rotate(0deg)"},
+    {transform:"translate(60px,-15px) rotate(22deg)"}
+  ],{duration:700,fill:"forwards",easing:"cubic-bezier(0.22,1,0.36,1)"});
+  document.getElementById("heart-caption").style.opacity = "1";
+}
+</script>
+</body>
+</html>
